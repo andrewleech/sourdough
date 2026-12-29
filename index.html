@@ -44,15 +44,14 @@
               <label class="ingredient"><span><strong>Starter</strong></span><span class="input-wrap"><input id="starter" type="number" min="0" step="any" inputmode="decimal" value="70"><span>g</span></span></label>
               <label class="ingredient"><span><strong>Water</strong></span><span class="input-wrap"><input id="water" type="number" min="0" step="1" inputmode="numeric" value="355"><span>g</span></span></label>
               <div class="ingredient"><span><strong>Salt</strong></span><output id="salt" class="amount">6–8 g</output></div>
-              <label class="ingredient total"><span><strong>Total dough</strong><small>Using midpoint of salt range</small></span><span class="input-wrap"><input id="total" type="number" min="0" step="any" inputmode="decimal" value="932"><span>g</span></span></label>
+              <label class="ingredient total"><span><strong>Total dough</strong></span><span class="input-wrap"><input id="total" type="number" min="0" step="any" inputmode="decimal" value="932"><span>g</span></span></label>
             </div>
             <button class="reset" id="reset" type="button">↺ Reset to original</button>
           </div>
           <div id="available-panel" hidden>
-            <p class="panel-description">Enter the flour and starter you have.</p>
             <div class="ingredient-list">
-              <label class="ingredient"><span><strong>Available flour</strong><small>How much you have</small></span><span class="input-wrap"><input id="available-flour" type="number" min="0" step="any" inputmode="decimal" value="500" aria-describedby="available-help"><span>g</span></span></label>
-              <label class="ingredient"><span><strong>Available starter</strong><small>Ready to use</small></span><span class="input-wrap"><input id="available-starter" type="number" min="0" step="any" inputmode="decimal" value="70" aria-describedby="available-help"><span>g</span></span></label>
+              <label class="ingredient"><span><strong>Available flour</strong></span><span class="input-wrap"><input id="available-flour" type="number" min="0" step="any" inputmode="decimal" value="500"><span>g</span></span></label>
+              <label class="ingredient"><span><strong>Available starter</strong></span><span class="input-wrap"><input id="available-starter" type="number" min="0" step="any" inputmode="decimal" value="70"><span>g</span></span></label>
             </div>
             <div class="batch-result" aria-live="polite" aria-atomic="true">
               <p class="result-heading">Your ingredients:</p>
@@ -60,7 +59,6 @@
               <p id="starter-guidance" class="starter-guidance" hidden></p>
               <dl><div><dt>Flour to use</dt><dd id="batch-flour">500 g</dd></div><div><dt>Starter to use</dt><dd id="batch-starter">70 g</dd></div><div><dt>Water needed</dt><dd id="batch-water">355 g</dd></div><div><dt>Salt</dt><dd id="batch-salt">6–8 g</dd></div><div><dt>Total dough</dt><dd id="batch-total">932 g</dd></div></dl>
             </div>
-            <p class="fine-print" id="available-help">The calculator estimates that starter contains equal weights of flour and water. Salt scales with the total flour, including the starter. Total dough uses the midpoint of the salt range.</p>
           </div>
           <p id="error" class="error" role="status" hidden>Enter a valid amount of zero or more. Use whole grams for water.</p>
         </div>
