@@ -4,10 +4,10 @@
   font-display: swap;
 }
 
-:root { color-scheme: light; --ink: #302c2a; --muted: #6c625b; --paper: #fffefa; --line: #d8cfc3; --accent: #8c513b; }
+:root { color-scheme: light; --ink: #3c292e; --muted: #70585b; --paper: #fffdf9; --line: #dfc5c1; --accent: #9d4257; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #f6f3ed; color: var(--ink); font-family: 'Patrick Hand', 'Segoe Print', cursive; font-size: 1.25rem; line-height: 1.5; }
+body { margin: 0; background: #fffaf3; color: var(--ink); font-family: 'Patrick Hand', 'Segoe Print', cursive; font-size: 1.25rem; line-height: 1.5; }
 a { color: inherit; text-underline-offset: .2em; }
 button, input { font: inherit; }
 button, a, input { outline-offset: 3px; }
@@ -16,17 +16,19 @@ button, a, input { outline-offset: 3px; }
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
 .brand { font-size: 1.3rem; text-decoration: none; }
 .header-link { white-space: nowrap; }
-.intro { padding-block: clamp(2rem, 6vw, 4rem); }
+.intro { display: grid; grid-template-columns: 1fr minmax(260px, 43%); gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(2rem, 6vw, 4rem); }
+.loaf-photo { margin: 0; padding: .65rem; background: #f8e9e5; border: 1px solid var(--line); }
+.loaf-photo img { display: block; width: 100%; height: auto; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { font-weight: 400; line-height: 1.2; }
 h1 { margin-bottom: .4rem; font-size: clamp(2.6rem, 6vw, 4.5rem); }
 h2 { font-size: 2.15rem; text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
 h3 { font-size: 1.8rem; }
 .intro p { color: var(--muted); margin-bottom: .9rem; }
-.calculator-section { background: #eee8df; border-block: 1px solid var(--line); padding-block: 2.5rem; }
+.calculator-section { background: #faede9; border-block: 1px solid var(--line); padding-block: 2.5rem; }
 .calculator-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(2rem, 6vw, 5rem); }
 .section-intro p { max-width: 25rem; }
-.calculator-card { background: var(--paper); border: 1px solid var(--line); padding: clamp(1.2rem, 4vw, 2rem); }
+.calculator-card { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid #d68a72; padding: clamp(1.2rem, 4vw, 2rem); }
 .card-heading h3 { margin-bottom: 1rem; }
 .mode-picker { margin: 0 0 1rem; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; }
 .mode-picker legend { margin-bottom: .35rem; }
@@ -38,12 +40,12 @@ input[type='radio'] { accent-color: var(--accent); width: 1rem; height: 1rem; }
 .ingredient strong { font-weight: 400; }
 .ingredient small { display: block; color: var(--muted); font-size: 1rem; }
 .input-wrap { display: flex; align-items: center; gap: .4rem; flex-shrink: 0; }
-.input-wrap input { width: 6rem; padding: .3rem .45rem; border: 1px solid #a99b8e; border-radius: 2px; color: var(--ink); background: white; text-align: right; }
+.input-wrap input { width: 6rem; padding: .3rem .45rem; border: 1px solid #b99a98; border-radius: 2px; color: var(--ink); background: white; text-align: right; }
 .total { border-bottom: 1px solid var(--line); }
 .amount { padding-right: .2rem; white-space: nowrap; }
 .fine-print { margin: .8rem 0; font-size: 1rem; }
-.reset { padding: .4rem .75rem; background: transparent; border: 1px solid #a99b8e; color: var(--ink); cursor: pointer; }
-.reset:hover { background: #f5f0e9; }
+.reset { padding: .4rem .75rem; background: transparent; border: 1px solid #b99a98; color: var(--ink); cursor: pointer; }
+.reset:hover { background: #faede9; }
 .batch-result { margin-top: 1rem; padding-top: .7rem; border-top: 1px solid var(--line); }
 .result-heading { margin-bottom: .1rem; font-size: 1.4rem; }
 .limiting { margin-bottom: .6rem; }
@@ -60,6 +62,7 @@ dd { margin: 0; white-space: nowrap; }
 @media (max-width: 680px) {
   body { font-size: 1.2rem; }
   .calculator-layout { grid-template-columns: 1fr; gap: 1rem; }
-  .intro { padding-block: 2rem; }
+  .intro { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 2rem; }
+  .loaf-photo { max-width: 430px; }
   .method { padding-block: 2rem; }
 }
