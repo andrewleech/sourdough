@@ -43,11 +43,11 @@
             <div class="ingredient-list">
               <label class="ingredient"><span><strong>Flour</strong><small>Plain unbleached bakers flour</small></span><span class="input-wrap"><input id="flour" type="number" min="0" step="any" inputmode="decimal" value="500" aria-describedby="scale-help"><span>g</span></span></label>
               <label class="ingredient"><span><strong>Starter</strong></span><span class="input-wrap"><input id="starter" type="number" min="0" step="any" inputmode="decimal" value="70" aria-describedby="scale-help"><span>g</span></span></label>
-              <label class="ingredient"><span><strong>Water</strong></span><span class="input-wrap"><input id="water" type="number" min="0" step="any" inputmode="decimal" value="355" aria-describedby="scale-help"><span>g</span></span></label>
+              <label class="ingredient"><span><strong>Water</strong></span><span class="input-wrap"><input id="water" type="number" min="0" step="1" inputmode="numeric" value="355" aria-describedby="scale-help"><span>g</span></span></label>
               <div class="ingredient"><span><strong>Salt</strong></span><output id="salt" class="amount">6–8 g</output></div>
               <label class="ingredient total"><span><strong>Total dough</strong><small>Using midpoint of salt range</small></span><span class="input-wrap"><input id="total" type="number" min="0" step="any" inputmode="decimal" value="932" aria-describedby="scale-help"><span>g</span></span></label>
             </div>
-            <p class="fine-print" id="scale-help">Total uses 7g salt in the original recipe. Amounts are rounded for display.</p>
+            <p class="fine-print" id="scale-help">Water and salt are rounded to whole grams. Total uses 7g salt in the original recipe.</p>
             <button class="reset" id="reset" type="button">↺ Reset to original</button>
           </div>
           <div id="available-panel" hidden>
@@ -61,9 +61,9 @@
               <p id="limiting" class="limiting" hidden></p>
               <dl><div><dt>Flour to use</dt><dd id="batch-flour">500 g</dd></div><div><dt>Starter to use</dt><dd id="batch-starter">70 g</dd></div><div><dt>Water needed</dt><dd id="batch-water">355 g</dd></div><div><dt>Salt</dt><dd id="batch-salt">6–8 g</dd></div><div><dt>Total dough</dt><dd id="batch-total">932 g</dd></div></dl>
             </div>
-            <p class="fine-print" id="available-help">The calculator estimates that starter contains equal weights of flour and water. Salt includes the flour in the starter. Total uses the midpoint of the salt range; amounts are rounded for display. More starter can make the dough rise faster.</p>
+            <p class="fine-print" id="available-help">The calculator estimates that starter contains equal weights of flour and water. Salt includes the flour in the starter. Water and salt are rounded to whole grams. Total uses the midpoint of the salt range. More starter can make the dough rise faster.</p>
           </div>
-          <p id="error" class="error" role="status" hidden>Enter a valid amount of zero or more.</p>
+          <p id="error" class="error" role="status" hidden>Enter a valid amount of zero or more. Use whole grams for water.</p>
         </div>
       </div>
     </section>

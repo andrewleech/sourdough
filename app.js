@@ -14,7 +14,11 @@
   // Keep the underlying ratio exact; rounding is only for display.
   const format = value => String(Math.round((value + Number.EPSILON) * 100) / 100);
   const grams = value => `${format(value)} g`;
-  const saltRange = factor => `${format(6 * factor)}–${format(8 * factor)} g`;
+  const saltRange = factor => {
+    const min = Math.round(6 * factor);
+    const max = Math.round(8 * factor);
+    return min === max ? `${min} g` : `${min}–${max} g`;
+  };
   const valid = input => input.value !== '' && input.validity.valid && Number.isFinite(input.valueAsNumber) && input.valueAsNumber >= 0;
 
   function updateScale(source) {
@@ -23,7 +27,7 @@
     if (!isValid) return;
     const factor = source.valueAsNumber / recipe[source.id];
     for (const [key, input] of Object.entries(scaleInputs)) {
-      if (input !== source) input.value = format(recipe[key] * factor);
+      if (input !== source) input.value = key === 'water' ? String(Math.round(recipe[key] * factor)) : format(recipe[key] * factor);
     }
     salt.textContent = saltRange(factor);
   }
@@ -50,7 +54,7 @@
       : 'Some starter is left over: using more would make the dough wetter than the original recipe.';
     results.flour.textContent = grams(flour);
     results.starter.textContent = grams(starter);
-    results.water.textContent = grams(water);
+    results.water.textContent = `${Math.round(water)} g`;
     results.total.textContent = grams(flour + starter + water + 7 * factor);
     results.salt.textContent = saltRange(factor);
   }
