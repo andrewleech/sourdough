@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sourdough-v4';
+const CACHE_NAME = 'sourdough-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -9,7 +9,7 @@ const ASSETS = [
   './loaf.jpg',
   './icon.svg',
   './icons/icon-192.png',
-  './fonts/patrick-hand.ttf',
+  './fonts/coming-soon.ttf',
   './icons/icon-512.png',
 ];
 const assetUrls = new Set(ASSETS.map((path) => new URL(path, self.registration.scope).href));
