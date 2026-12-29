@@ -52,6 +52,13 @@
     limiting.textContent = starter === 0 && availableStarter.valueAsNumber === 0
       ? 'Without starter, the dough will not rise as sourdough.'
       : 'Some starter is left over: using more would make the dough wetter than the original recipe.';
+    const guidance = document.getElementById('starter-guidance');
+    const baseline = recipe.starter / recipe.flour;
+    const proportion = flour > 0 ? starter / flour : 0;
+    guidance.hidden = starter === 0 || (proportion >= baseline / 2 && proportion <= baseline * 2);
+    guidance.textContent = proportion < baseline / 2
+      ? 'This is much less starter than Alison uses. The dough may take longer to rise; look for it to become fluffy and soft.'
+      : 'This is much more starter than Alison uses. The dough may rise faster; check it earlier rather than waiting the full 8 hours.';
     results.flour.textContent = grams(flour);
     results.starter.textContent = grams(starter);
     results.water.textContent = `${Math.round(water)} g`;
@@ -62,18 +69,21 @@
   for (const input of Object.values(scaleInputs)) input.addEventListener('input', () => updateScale(input));
   availableFlour.addEventListener('input', updateAvailable);
   availableStarter.addEventListener('input', updateAvailable);
-  for (const radio of document.querySelectorAll('input[name="mode"]')) {
-    radio.addEventListener('change', () => {
-      const scaleMode = radio.value === 'scale';
-      scalePanel.hidden = !scaleMode;
-      availablePanel.hidden = scaleMode;
-      if (scaleMode) {
-        error.hidden = Object.values(scaleInputs).every(valid);
-      } else {
-        updateAvailable();
-      }
-    });
+  function updateMode() {
+    const scaleMode = document.querySelector('input[name="mode"]:checked').value === 'scale';
+    scalePanel.hidden = !scaleMode;
+    availablePanel.hidden = scaleMode;
+    if (scaleMode) {
+      error.hidden = Object.values(scaleInputs).every(valid);
+    } else {
+      updateAvailable();
+    }
   }
+  for (const radio of document.querySelectorAll('input[name="mode"]')) {
+    radio.addEventListener('change', updateMode);
+  }
+  window.addEventListener('pageshow', updateMode);
+  updateMode();
   document.getElementById('reset').addEventListener('click', () => {
     for (const [key, input] of Object.entries(scaleInputs)) input.value = recipe[key];
     salt.textContent = saltRange(1);
