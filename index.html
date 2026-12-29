@@ -55,14 +55,13 @@
             <div class="ingredient-list">
               <label class="ingredient"><span><strong>Available flour</strong><small>How much you have</small></span><span class="input-wrap"><input id="available-flour" type="number" min="0" step="any" inputmode="decimal" value="500" aria-describedby="available-help"><span>g</span></span></label>
               <label class="ingredient"><span><strong>Available starter</strong><small>Ready to use</small></span><span class="input-wrap"><input id="available-starter" type="number" min="0" step="any" inputmode="decimal" value="70" aria-describedby="available-help"><span>g</span></span></label>
-              <label class="ingredient"><span><strong>Starter hydration</strong><small>Water as a percentage of flour by weight</small></span><span class="input-wrap"><input id="starter-hydration" type="number" min="0" step="any" inputmode="decimal" value="100" aria-describedby="available-help"><span>%</span></span></label>
             </div>
             <div class="batch-result" aria-live="polite" aria-atomic="true">
               <p class="result-heading">Your ingredients:</p>
               <p id="limiting" class="limiting" hidden></p>
               <dl><div><dt>Flour to use</dt><dd id="batch-flour">500 g</dd></div><div><dt>Starter to use</dt><dd id="batch-starter">70 g</dd></div><div><dt>Water needed</dt><dd id="batch-water">355 g</dd></div><div><dt>Salt</dt><dd id="batch-salt">6–8 g</dd></div><div><dt>Total dough</dt><dd id="batch-total">932 g</dd></div></dl>
             </div>
-            <p class="fine-print" id="available-help">100% hydration means equal weights of water and flour in the starter. Alison's feeding measures do not specify the flour's weight, so adjust this estimate if you know it. Salt scales with total flour, including the flour in the starter. Total uses the midpoint of the salt range; amounts are rounded for display. More starter can make the dough rise faster.</p>
+            <p class="fine-print" id="available-help">The calculator estimates that starter contains equal weights of flour and water. Salt includes the flour in the starter. Total uses the midpoint of the salt range; amounts are rounded for display. More starter can make the dough rise faster.</p>
           </div>
           <p id="error" class="error" role="status" hidden>Enter a valid amount of zero or more.</p>
         </div>
