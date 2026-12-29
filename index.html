@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ec">
+  <meta name="theme-color" content="#f6f3ed">
   <meta name="description" content="Scale Alison's sourdough recipe and make the most of the ingredients you have.">
   <title>Alison's Sourdough</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -13,31 +13,26 @@
 </head>
 <body>
   <header class="site-header wrap">
-    <a class="brand" href="#top" aria-label="Alison's Sourdough home"><span class="brand-mark" aria-hidden="true">✳</span> ALISON'S <span>SOURDOUGH</span></a>
-    <a class="header-link" href="#method">Jump to method <span aria-hidden="true">↓</span></a>
+    <a class="brand" href="#top">Alison's Sourdough Method.</a>
+    <a class="header-link" href="#method">Method ↓</a>
   </header>
 
   <main id="top">
-    <section class="hero wrap" aria-labelledby="page-title">
-      <div>
-        <p class="eyebrow"><span aria-hidden="true">●</span> A LITTLE TIME, A LOT OF LOVE</p>
-        <h1 id="page-title">Good bread,<br><em>made simply.</em></h1>
-        <p class="hero-copy">A slow, simple sourdough for your kitchen. Scale the recipe to suit your day, then let time do its thing.</p>
-        <a class="text-link" href="#calculator">Make your loaf <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="loaf"><span></span><span></span><span></span></div><p>FLOUR · WATER · TIME</p></div>
+    <section class="intro wrap">
+      <h1>Alison's Sourdough Method.</h1>
+      <p>Starter, bread and baking.</p>
+      <a href="#calculator">Calculate your ingredients ↓</a>
     </section>
 
     <section class="calculator-section" id="calculator" aria-labelledby="calculator-title">
       <div class="wrap calculator-layout">
         <div class="section-intro">
-          <p class="eyebrow">01 / THE INGREDIENTS</p>
-          <h2 id="calculator-title">A loaf that<br><em>fits your life.</em></h2>
-          <p>Start with the original recipe or adjust the amounts to make more or less. Everything scales together.</p>
-          <div class="note"><span aria-hidden="true">✳</span><p><strong>A note on starter</strong><br>The original recipe also works with 90g starter in the standard loaf. This calculator keeps the 70g ratio when scaling.</p></div>
+          <h2 id="calculator-title">Bread:</h2>
+          <p>70g (90g also ok) starter<br>355g water<br>500g bakers plain unbleached flour — I use Laucke Wallaby.<br>6–8g salt</p>
+          <p>The calculator uses 70g starter for the original recipe. Change an amount to scale the recipe, or enter the flour and starter you have.</p>
         </div>
         <div class="calculator-card">
-          <div class="card-heading"><div><p class="eyebrow">YOUR DOUGH</p><h3>Let's make bread</h3></div><span class="card-icon" aria-hidden="true">↗</span></div>
+          <div class="card-heading"><h3>Ingredients calculator</h3></div>
           <fieldset class="mode-picker">
             <legend>Choose a calculator</legend>
             <label><input type="radio" name="mode" value="scale" checked><span>Scale recipe</span></label>
@@ -47,9 +42,9 @@
             <p class="panel-description">Change any amount to scale the whole recipe.</p>
             <div class="ingredient-list">
               <label class="ingredient"><span><strong>Flour</strong><small>Plain unbleached bakers flour</small></span><span class="input-wrap"><input id="flour" type="number" min="0" step="any" inputmode="decimal" value="500" aria-describedby="scale-help"><span>g</span></span></label>
-              <label class="ingredient"><span><strong>Starter</strong><small>Active and bubbly</small></span><span class="input-wrap"><input id="starter" type="number" min="0" step="any" inputmode="decimal" value="70" aria-describedby="scale-help"><span>g</span></span></label>
-              <label class="ingredient"><span><strong>Water</strong><small>Room temperature</small></span><span class="input-wrap"><input id="water" type="number" min="0" step="any" inputmode="decimal" value="355" aria-describedby="scale-help"><span>g</span></span></label>
-              <div class="ingredient"><span><strong>Salt</strong><small>Adjust to taste</small></span><output id="salt" class="amount">6–8 g</output></div>
+              <label class="ingredient"><span><strong>Starter</strong></span><span class="input-wrap"><input id="starter" type="number" min="0" step="any" inputmode="decimal" value="70" aria-describedby="scale-help"><span>g</span></span></label>
+              <label class="ingredient"><span><strong>Water</strong></span><span class="input-wrap"><input id="water" type="number" min="0" step="any" inputmode="decimal" value="355" aria-describedby="scale-help"><span>g</span></span></label>
+              <div class="ingredient"><span><strong>Salt</strong></span><output id="salt" class="amount">6–8 g</output></div>
               <label class="ingredient total"><span><strong>Total dough</strong><small>Using midpoint of salt range</small></span><span class="input-wrap"><input id="total" type="number" min="0" step="any" inputmode="decimal" value="932" aria-describedby="scale-help"><span>g</span></span></label>
             </div>
             <p class="fine-print" id="scale-help">Total uses 7g salt in the original recipe. Amounts are rounded for display.</p>
@@ -62,7 +57,7 @@
               <label class="ingredient"><span><strong>Available starter</strong><small>Ready to use</small></span><span class="input-wrap"><input id="available-starter" type="number" min="0" step="any" inputmode="decimal" value="70" aria-describedby="available-help"><span>g</span></span></label>
             </div>
             <div class="batch-result" aria-live="polite" aria-atomic="true">
-              <p class="eyebrow">YOUR LARGEST BATCH</p>
+              <p class="result-heading">Largest batch:</p>
               <p id="limiting" class="limiting">Flour and starter are both limiting.</p>
               <dl><div><dt>Flour to use</dt><dd id="batch-flour">500 g</dd></div><div><dt>Starter to use</dt><dd id="batch-starter">70 g</dd></div><div><dt>Water needed</dt><dd id="batch-water">355 g</dd></div><div><dt>Salt</dt><dd id="batch-salt">6–8 g</dd></div><div><dt>Total dough</dt><dd id="batch-total">932 g</dd></div></dl>
             </div>
@@ -73,16 +68,29 @@
       </div>
     </section>
 
-    <section class="method wrap" id="method" aria-labelledby="method-title">
-      <div class="method-heading"><div><p class="eyebrow">02 / THE METHOD</p><h2 id="method-title">Slow down.<br><em>Make something good.</em></h2></div><p>There’s no need to rush a good loaf. Give it time, follow the feel of the dough, and enjoy the process.</p></div>
-      <div class="method-grid">
-        <article class="method-card"><span class="step-number">01</span><h3>Wake your starter</h3><p>If baking regularly, keep your starter on the bench and feed daily with ½ cup plain bakers flour and approximately 90ml water. If baking infrequently, refrigerate and feed weekly in the same ratio; occasionally discard some or use it in cooking.</p><p>About 3–4 hours after feeding, it should be light and fluffy and ready to use.</p><span class="step-tag">3–4 HOURS AFTER FEEDING</span></article>
-        <article class="method-card"><span class="step-number">02</span><h3>Mix &amp; rest</h3><p>Mix the starter, water, flour and salt in a large bowl. Cover with a bag or plastic wrap and leave on the bench for 8 hours, until doubled in size and fluffier.</p><span class="step-tag">8 HOURS ON THE BENCH</span></article>
-        <article class="method-card"><span class="step-number">03</span><h3>Shape &amp; chill</h3><p>Once fluffy and soft, turn the dough onto a floured surface. Stretch and fold each quarter up and over to form a firm ball. Flip it onto baking paper, place in a covered bowl and refrigerate overnight.</p><span class="step-tag">OVERNIGHT IN THE FRIDGE</span></article>
-        <article class="method-card"><span class="step-number">04</span><h3>Bake &amp; enjoy</h3><p>Preheat the oven and a Dutch oven or cast iron pot to 240°C. Score the bread, place it in the pot and bake covered at 240°C for 20 minutes. Reduce to 220°C for 10 minutes, then uncover and bake for 5–10 minutes to your desired colour.</p><p>Let it cool before cutting. Enjoy!</p><span class="step-tag">35–40 MINUTES IN THE OVEN</span></article>
-      </div>
+    <section class="method wrap" id="method" aria-label="Alison's method">
+      <article>
+        <h2>Starter:</h2>
+        <p>If baking regularly, the starter can live on the bench. Feed daily with ½ cup plain bakers flour and 90ml water around abouts, and mix together.</p>
+        <p>If baking infrequently, keep in the fridge and feed weekly, ratio as above. You may need to tip out some starter occasionally or use in cooking.</p>
+        <p>3–4 hours after feeding, the starter will become light and fluffy. This is the best time to use it.</p>
+      </article>
+      <article>
+        <h2>Bread:</h2>
+        <p>Place all ingredients into a large bowl and mix together. Cover with a bag / plastic wrap.</p>
+        <p>Leave to sit on the bench for 8 hours. It should double in size and change consistency to be fluffier.</p>
+        <p>Once it is fluffy and soft, place on a floured surface to turn into a ball.</p>
+        <p>The stretch + fold method works best. Take ¼ of the dough in your hands and pull it up and over. Do this for each ¼ of the loaf to turn it into a firm ball shape. Flip it over onto baking paper, in a covered bowl into the fridge overnight.</p>
+      </article>
+      <article>
+        <h2>Baking:</h2>
+        <p>Preheat oven and dutch oven / cast iron pot to 240°C.</p>
+        <p>Place scored bread into the dish, lid on, at 240°C for 20 minutes.<br>Reduce to 220°C for 10 minutes.<br>Uncover and cook 5–10 minutes for desired colour.</p>
+        <p>Best to cool before cutting.</p>
+        <p>Enjoy ☺</p>
+      </article>
     </section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><p><span aria-hidden="true">✳</span> Made for slow mornings &amp; good bread.</p><a href="#top">Back to top ↑</a></div></footer>
+  <footer class="site-footer wrap"><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
