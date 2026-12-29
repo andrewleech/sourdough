@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sourdough-v8';
+const CACHE_NAME = 'sourdough-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   './alison-sourdough.md',
   './manifest.webmanifest',
   './loaf.jpg',
+  './paddock.jpg',
   './icon.svg',
   './icons/icon-192.png',
   './fonts/coming-soon.ttf',

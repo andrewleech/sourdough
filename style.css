@@ -7,7 +7,7 @@
 :root { color-scheme: light; --ink: #3c292e; --muted: #70585b; --paper: #fffdf9; --line: #dfc5c1; --accent: #9d4257; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #fffaf3; color: var(--ink); font-family: 'Coming Soon', 'Segoe Print', cursive; font-size: 1.05rem; line-height: 1.65; }
+body { margin: 0; background: linear-gradient(rgba(255, 250, 243, .85), rgba(255, 250, 243, .85)), url('paddock.jpg') center / cover fixed #fffaf3; color: var(--ink); font-family: 'Coming Soon', 'Segoe Print', cursive; font-size: 1.05rem; line-height: 1.65; }
 a { color: inherit; text-underline-offset: .2em; }
 button, input { font: inherit; }
 button, a, input { outline-offset: 3px; }
@@ -22,7 +22,7 @@ h1 { margin-bottom: .8rem; font-size: clamp(2rem, 4vw, 3.4rem); }
 h2 { font-size: 1.65rem; text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
 h3 { font-size: 1.4rem; }
 .intro p { color: var(--muted); margin-bottom: .9rem; }
-.calculator-section { background: #faede9; border-block: 1px solid var(--line); padding-block: 2.5rem; }
+.calculator-section { background: rgba(250, 237, 233, .88); border-block: 1px solid var(--line); padding-block: 2.5rem; }
 .calculator-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(2rem, 6vw, 5rem); }
 .section-intro p { max-width: 25rem; }
 .calculator-card { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid #d68a72; padding: clamp(1.2rem, 4vw, 2rem); }
