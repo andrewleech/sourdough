@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sourdough-v3';
+const CACHE_NAME = 'sourdough-v4';
 const ASSETS = [
   './',
   './index.html',

@@ -5,6 +5,7 @@
   const scaleInputs = Object.fromEntries(Object.keys(recipe).map(key => [key, document.getElementById(key)]));
   const availableFlour = document.getElementById('available-flour');
   const availableStarter = document.getElementById('available-starter');
+  const starterHydration = document.getElementById('starter-hydration');
   const error = document.getElementById('error');
   const salt = document.getElementById('salt');
   const scalePanel = document.getElementById('scale-panel');
@@ -29,26 +30,40 @@
   }
 
   function updateAvailable() {
-    const isValid = valid(availableFlour) && valid(availableStarter);
+    const isValid = valid(availableFlour) && valid(availableStarter) && valid(starterHydration);
     error.hidden = isValid;
     if (!isValid) {
       document.querySelector('.batch-result').hidden = true;
       return;
     }
     document.querySelector('.batch-result').hidden = false;
-    const flourFactor = availableFlour.valueAsNumber / recipe.flour;
-    const starterFactor = availableStarter.valueAsNumber / recipe.starter;
-    const factor = Math.min(flourFactor, starterFactor);
-    document.getElementById('limiting').textContent = flourFactor === starterFactor
-      ? 'Flour and starter are both limiting.'
-      : `${flourFactor < starterFactor ? 'Flour' : 'Starter'} is the limiting ingredient.`;
-    for (const key of ['flour', 'starter', 'water', 'total']) results[key].textContent = grams(recipe[key] * factor);
+    const hydration = starterHydration.valueAsNumber / 100;
+    const flourFraction = 1 / (1 + hydration);
+    const waterFraction = 1 - flourFraction;
+    const originalFlour = recipe.flour + recipe.starter * flourFraction;
+    const doughHydration = (recipe.water + recipe.starter * waterFraction) / originalFlour;
+    const flour = availableFlour.valueAsNumber;
+    const extraWaterPerStarter = waterFraction - doughHydration * flourFraction;
+    const maxStarter = extraWaterPerStarter > 0 ? doughHydration * flour / extraWaterPerStarter : Infinity;
+    const starter = Math.min(availableStarter.valueAsNumber, maxStarter);
+    const factor = (flour + starter * flourFraction) / originalFlour;
+    const water = Math.max(0, doughHydration * (flour + starter * flourFraction) - starter * waterFraction);
+    const limiting = document.getElementById('limiting');
+    limiting.hidden = starter > 0 && starter === availableStarter.valueAsNumber;
+    limiting.textContent = starter === 0 && availableStarter.valueAsNumber === 0
+      ? 'Without starter, the dough will not rise as sourdough.'
+      : 'Some starter is left over: using more would exceed the original dough hydration.';
+    results.flour.textContent = grams(flour);
+    results.starter.textContent = grams(starter);
+    results.water.textContent = grams(water);
+    results.total.textContent = grams(flour + starter + water + 7 * factor);
     results.salt.textContent = saltRange(factor);
   }
 
   for (const input of Object.values(scaleInputs)) input.addEventListener('input', () => updateScale(input));
   availableFlour.addEventListener('input', updateAvailable);
   availableStarter.addEventListener('input', updateAvailable);
+  starterHydration.addEventListener('input', updateAvailable);
   for (const radio of document.querySelectorAll('input[name="mode"]')) {
     radio.addEventListener('change', () => {
       const scaleMode = radio.value === 'scale';
