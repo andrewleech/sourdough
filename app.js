@@ -10,6 +10,23 @@
   const scalePanel = document.getElementById('scale-panel');
   const availablePanel = document.getElementById('available-panel');
   const results = Object.fromEntries(['flour', 'starter', 'water', 'salt', 'total'].map(key => [key, document.getElementById(`batch-${key}`)]));
+  const bakingGuide = document.getElementById('baking-guide');
+
+  function updateBakingGuide(total) {
+    bakingGuide.hidden = !Number.isFinite(total) || total <= 0;
+    if (bakingGuide.hidden) return;
+    const factor = total / recipe.total;
+    const supported = factor >= 0.5 && factor <= 1.5;
+    document.getElementById('baking-times').hidden = !supported;
+    document.getElementById('bake-size-note').hidden = supported;
+    if (!supported) return;
+    const adjustment = Math.round((factor - 1) * 4) * 5;
+    const covered = Math.max(5, 10 + adjustment);
+    const coveredMax = covered > 10 ? covered + 5 : covered;
+    document.getElementById('bake-covered').textContent = covered === coveredMax
+      ? `${covered} min` : `${covered}–${coveredMax} min`;
+    document.getElementById('bake-total').textContent = `${25 + covered}–${30 + coveredMax} min total`;
+  }
 
   // Keep the underlying ratio exact; rounding is only for display.
   const format = value => String(Math.round((value + Number.EPSILON) * 100) / 100);
@@ -24,18 +41,23 @@
   function updateScale(source) {
     const isValid = valid(source);
     error.hidden = isValid;
-    if (!isValid) return;
+    if (!isValid) {
+      bakingGuide.hidden = true;
+      return;
+    }
     const factor = source.valueAsNumber / recipe[source.id];
     for (const [key, input] of Object.entries(scaleInputs)) {
       if (input !== source) input.value = key === 'water' ? String(Math.round(recipe[key] * factor)) : format(recipe[key] * factor);
     }
     salt.textContent = saltRange(factor);
+    updateBakingGuide(recipe.total * factor);
   }
 
   function updateAvailable() {
     const isValid = valid(availableFlour) && valid(availableStarter);
     error.hidden = isValid;
     if (!isValid) {
+      bakingGuide.hidden = true;
       document.querySelector('.batch-result').hidden = true;
       return;
     }
@@ -62,8 +84,10 @@
     results.flour.textContent = grams(flour);
     results.starter.textContent = grams(starter);
     results.water.textContent = `${Math.round(water)} g`;
-    results.total.textContent = grams(flour + starter + water + 7 * factor);
+    const total = flour + starter + water + 7 * factor;
+    results.total.textContent = grams(total);
     results.salt.textContent = saltRange(factor);
+    updateBakingGuide(total);
   }
 
   for (const input of Object.values(scaleInputs)) input.addEventListener('input', () => updateScale(input));
@@ -75,6 +99,7 @@
     availablePanel.hidden = scaleMode;
     if (scaleMode) {
       error.hidden = Object.values(scaleInputs).every(valid);
+      updateBakingGuide(error.hidden ? scaleInputs.total.valueAsNumber : NaN);
     } else {
       updateAvailable();
     }
@@ -87,6 +112,7 @@
   document.getElementById('reset').addEventListener('click', () => {
     for (const [key, input] of Object.entries(scaleInputs)) input.value = recipe[key];
     salt.textContent = saltRange(1);
+    updateBakingGuide(recipe.total);
     error.hidden = true;
   });
 
